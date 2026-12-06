@@ -43,10 +43,16 @@ try:
 except json.JSONDecodeError as e:
     print(f"ERROR {JSON} is not valid JSON: {e}"); sys.exit(1)
 
-# Real slugs = filename stems of tracked agent .md files under division dirs.
-NON_DIVISION = {"integrations", "examples", "strategy", "scripts", ".github"}
-tracked = subprocess.check_output(["git", "ls-files", "*/*.md"]).decode().splitlines()
-real = {os.path.basename(p)[:-3] for p in tracked if p.split("/")[0] not in NON_DIVISION}
+# Only registered divisions supply agents. A matching filename in docs/ is documentation.
+with open("divisions.json", encoding="utf-8") as registry:
+    divisions = json.load(registry)["divisions"]
+if not isinstance(divisions, dict) or not divisions:
+    sys.exit("ERROR divisions.json must declare a nonempty divisions object")
+tracked = os.fsdecode(subprocess.check_output(["git", "ls-files", "-z", "--", "*/*.md"]))
+real = {
+    os.path.basename(path)[:-3] for path in tracked.split("\0")
+    if path.partition("/")[0] in divisions
+}
 
 runbooks = data.get("runbooks")
 if not isinstance(runbooks, list) or not runbooks:
