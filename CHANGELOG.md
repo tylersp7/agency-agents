@@ -3,7 +3,7 @@
 ## 2026-03-04 — Security Hardening
 
 ### Added
-- `security/SECURITY-BASELINE.md` — Shared security rules for all agents covering prompt injection resistance, human approval gates, data handling, scope boundaries, and agent handoff integrity
+- `docs/fork/SECURITY-BASELINE.md` — Shared security rules for all agents covering prompt injection resistance, human approval gates, data handling, scope boundaries, and agent handoff integrity
 - Security sections added to all 55+ agent files across 3 risk tiers
 - 4 human approval gates (`# HUMAN GATE`) in agents-orchestrator.md at every phase boundary
 - Security & Trust Protocol subsection in agents-orchestrator.md

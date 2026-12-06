@@ -16,7 +16,7 @@ The agency-agents repo contains 55+ AI agent definitions used as Claude Code sys
 
 **Approach B: Shared Security Baseline + Inline References**
 
-Create a single `security/SECURITY-BASELINE.md` with rules that apply to all agents. Each agent file gets a short addition to its existing Critical Rules section — either a baseline reference (low-risk agents) or agent-specific rules (high/medium-risk agents).
+Create a single `docs/fork/SECURITY-BASELINE.md` with rules that apply to all agents. Each agent file gets a short addition to its existing Critical Rules section — either a baseline reference (low-risk agents) or agent-specific rules (high/medium-risk agents).
 
 ### Why This Approach
 
@@ -29,7 +29,7 @@ Create a single `security/SECURITY-BASELINE.md` with rules that apply to all age
 
 ### 1. Shared Security Baseline
 
-**New file**: `security/SECURITY-BASELINE.md`
+**New file**: `docs/fork/SECURITY-BASELINE.md`
 
 Five rule categories:
 
@@ -98,7 +98,7 @@ Add short security section referencing SECURITY-BASELINE.md.
 
 | Action | Count | Files |
 |--------|-------|-------|
-| Create | 1 | security/SECURITY-BASELINE.md |
+| Create | 1 | docs/fork/SECURITY-BASELINE.md |
 | Edit (deep) | ~10 | Orchestrator, trust arch, strategy, Tier 1 agents |
 | Edit (moderate) | ~14 | Tier 2 agents |
 | Edit (light) | ~30 | Tier 3 agents (baseline reference) |
